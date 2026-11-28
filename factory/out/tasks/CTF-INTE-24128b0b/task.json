@@ -1,0 +1,21 @@
+{
+  "task_id": "CTF-INTE-24128b0b",
+  "type": "coding",
+  "family": "intervals",
+  "difficulty": "hard",
+  "requirement": "Implement `coalesce_ranges(intervals: list[tuple[int, int]]) -> list[tuple]`.\n\nEach interval is a closed integer range `(start, end)` with `start <= end`. The input is unsorted and may contain duplicates/overlaps. Process intervals in order of start and merge an interval into the current merged range when `start - merged_end <= 7`. The merged end is the maximum end seen. Return a list of tuples `(start, end, count)` sorted by start, where `count` is the number of original intervals absorbed.\n\n**Example:** `coalesce_ranges([(11, 17)])` returns `[(11, 17, 1)]`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "coalesce_ranges",
+  "kind": "function",
+  "reference_code": "def coalesce_ranges(intervals):\n    out = []\n    for s, e in sorted(intervals):\n        if out and s - out[-1][1] <= 7:\n            out[-1][1] = max(out[-1][1], e)\n            out[-1][2] += 1\n        else:\n            out.append([s, e, 1])\n    return [tuple(x) for x in out]\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_case_0():\n    assert solution.coalesce_ranges(*copy.deepcopy(([],))) == []\n\ndef test_case_1():\n    assert solution.coalesce_ranges(*copy.deepcopy(([(11, 17)],))) == [(11, 17, 1)]\n\ndef test_case_2():\n    assert solution.coalesce_ranges(*copy.deepcopy(([(10, 11), (27, 27)],))) == [(10, 11, 1), (27, 27, 1)]\n\ndef test_case_3():\n    assert solution.coalesce_ranges(*copy.deepcopy(([(8, 11), (21, 24), (1, 5), (0, 6)],))) == [(0, 11, 3), (21, 24, 1)]\n\ndef test_case_4():\n    assert solution.coalesce_ranges(*copy.deepcopy(([(19, 22), (12, 14), (18, 19), (6, 9)],))) == [(6, 22, 4)]\n\ndef test_case_5():\n    assert solution.coalesce_ranges(*copy.deepcopy(([(14, 19), (19, 20), (17, 23), (9, 11), (21, 26), (21, 25), (4, 6), (30, 32), (21, 26)],))) == [(4, 32, 9)]\n\ndef test_case_6():\n    assert solution.coalesce_ranges(*copy.deepcopy(([(1, 4), (11, 16), (5, 6), (1, 4), (1, 2), (17, 23), (9, 9), (25, 29)],))) == [(1, 29, 8)]\n\ndef test_case_7():\n    assert solution.coalesce_ranges(*copy.deepcopy(([(17, 19), (13, 14), (17, 17), (17, 21), (4, 10), (23, 26), (30, 36)],))) == [(4, 36, 7)]\n\ndef test_case_8():\n    assert solution.coalesce_ranges(*copy.deepcopy(([(7, 8), (16, 19), (11, 13), (0, 3), (18, 21), (6, 10), (13, 18), (27, 28), (3, 8)],))) == [(0, 28, 9)]\n",
+  "synthetic_image": null,
+  "reference_answer": "`coalesce_ranges([(11, 17)])` returns `[(11, 17, 1)]`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "gap": 7,
+    "counted": true
+  },
+  "fingerprint": "24128b0bec358f96f9b44e50fbe7c1f5ee84eaada1f68eb222c4ecdb0eb394cf",
+  "seed": 2026,
+  "n_tests": 9
+}

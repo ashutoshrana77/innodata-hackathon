@@ -1,0 +1,498 @@
+{
+  "CTF-INTE-0c27a8f5": [
+    {
+      "check": "reference passes all tests",
+      "passed": false
+    },
+    {
+      "check": "detail",
+      "passed": "E   assert None == []\nFFFFFFFFF                                                                [100%]\n=================================== FAILURES ===================================\nE   assert None == []\n     +  where None = <function coalesce_ranges at 0x7ff94b9914e0>(*([],))\n     +    where <function coalesce_ranges at 0x7ff94b9914e0> = solution.coalesce_ranges\n     +    and   ([],) = <function deepcopy at 0x7ff94ca849a0>(([],))\n     +      where <function deepcopy at 0x7ff94ca849a0> = copy.deepcopy\n/tmp/tmpldf0fb30/test_solution.py:6: assert None == []\nE   assert None == [(20, 20, 1)]\n     +  where None = <function coalesce_ranges at 0x7ff94b9914e0>(*([(20, 20)],))\n     +    where <function coalesce_ranges at 0x7ff94b9914e0> = solution.coalesce_ranges\n     +    and   ([(20, 20)],) = <function deepcopy at 0x7ff94ca849a0>(([(20, 20)],))\n     +      where <function deepcopy at 0x7ff94ca849a0> = copy.deepcopy\n/tmp/tmpldf0fb30/test_solution.py:9: assert None == [(20, 20, 1)]\nE   assert None == [(2, 5, 1), (24, 26, 1)]\n     +  where None = <function coalesce_ranges at 0x7ff94b9914e0>(*([(24, 26), (2, 5)],))\n     +    where <function coalesce_ranges at 0x7ff94b9914e0> = solution.coalesce_ranges\n     +    and   ([(24, 26), (2, 5)],) = <function deepcopy at 0x7ff94ca849a0>(([(24, 26), (2, 5)],))\n     +      where <function deepcopy at 0x7ff94ca849a0> = copy.deepcopy\n/tmp/tmpldf0fb30/test_solution.py:12: assert None == [(2, 5, 1), (24, 26, 1)]\nE   assert None == [(4, 14, 3)]\n     +  where None = <function coalesce_ranges at 0x7ff94b9914e0>(*([(4, 7), (9, 14), (11, 13)],))\n     +    where <function coalesce_ranges at 0x7ff94b9914e0> = solution.coalesce_ranges\n     +    and   ([(4, 7), (9, 14), (11, 13)],) = <function deepcopy at 0x7ff94ca849a0>(([(4, 7), (9, 14), (11, 13)],))\n     +      where <function deepcopy at 0x7ff94ca849a0> = copy.deepcopy\n/tmp/tmpldf0fb30/test_solution.py:15: assert None == [(4, 14, 3)]\nE   assert None == [(2, 33, 7)]\n     +  where None = <function coalesce_ranges at 0x7ff94b9914e0>(*([(18, 18), (21, 24), (5, 9), (27, 33), (10, 16), (3, 4), ...],))\n     +    where <function coalesce_ranges at 0x7ff94b9914e0> = solution.coalesce_ranges\n     +    and   ([(18, 18), (21, 24), (5, 9), (27, 33), (10, 16), (3, 4), ...],) = <function deepcopy at 0x7ff94ca849a0>(([(18, 18), (21, 24), (5, 9), (27, 33), (10, 16), (3, 4), ...],))\n     +      where <function deepcopy at 0x7ff94ca849a0> = copy.deepcopy\n/tmp/tmpldf0fb30/test_solution.py:18: assert None == [(2, 33, 7)]\nE   assert None == [(2, 2, 1), (11, 26, 8)]\n     +  where None = <function coalesce_ranges at 0x7ff94b9914e0>(*([(2, 2), (15, 16), (18, 20), (11, 17), (18, 20), (17, 22), ...],))\n     +    where <function coalesce_ranges at 0x7ff94b9914e0> = solution.coalesce_ranges\n     +    and   ([(2, 2), (15, 16), (18, 20), (11, 17), (18, 20), (17, 22), ...],) = <function deepcopy at 0x7ff94ca849a0>(([(2, 2), (15, 16), (18, 20), (11, 17), (18, 20), (17, 22), ...],))\n     +      where <function deepcopy at 0x7ff94ca849a0> = copy.deepcopy\n/tmp/tmpldf0fb30/test_solution.py:21: assert None == [(2, 2, 1), (11, 26, 8)]\nE   assert None == [(0, 1, 1), (6, 35, 8)]\n     +  where None = <function coalesce_ranges at 0x7ff94b9914e0>(*([(29, 35), (8, 8), (20, 25), (29, 35), (8, 10), (0, 1), ...],))\n     +    where <function coalesce_ranges at 0x7ff94b9914e0> = solution.coalesce_ranges\n     +    and   ([(29, 35), (8, 8), (20, 25), (29, 35), (8, 10), (0, 1), ...],) = <function deepcopy at 0x7ff94ca849a0>(([(29, 35), (8, 8), (20, 25), (29, 35), (8, 10), (0, 1), ...],))\n     +      where <function deepcopy at 0x7ff94ca849a0> = copy.deepcopy\n/tmp/tmpldf0fb30/test_solution.py:24: assert None == [(0, 1, 1), (6, 35, 8)]\nE   assert None == [(13, 28, 4)]\n     +  where None = <function coalesce_ranges at 0x7ff94b9914e0>(*([(16, 19), (24, 28), (18, 22), (13, 16)],))\n     +    where <function coalesce_ranges at 0x7ff94b9914e0> = solution.coalesce_ranges\n     +    and   ([(16, 19), (24, 28), (18, 22), (13, 16)],) = <funct"
+    }
+  ],
+  "CTF-ROLL-9f9575b7": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-ROLL-60f4d8b2": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-ROLL-af6aaaab": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-RLE-73dfcad0": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-INTE-b3ee1cee": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-CACH-ca7cdf02": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-TOKE-92b851b2": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-ISLA-fb8e1b0b": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-TOKE-d4a3ba69": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-TOKE-c1a5b7bd": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-RLE-e403b12f": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-CACH-70aec251": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-ISLA-4ea4aa34": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-RLE-477f6761": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-ISLA-7f2f1219": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-CACH-569f2e4a": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-INTE-3c76110f": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-INTE-24128b0b": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-ROLL-3be5280c": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-ROLL-33f7433a": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-ROLL-77839c61": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-RLE-fe5a6b9c": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-INTE-3b3243b5": [
+    {
+      "check": "reference passes all tests",
+      "passed": true
+    },
+    {
+      "check": "tests fail on stub (non-vacuous)",
+      "passed": true
+    },
+    {
+      "check": "canary present",
+      "passed": true
+    },
+    {
+      "check": "requirement self-contained (example + signature)",
+      "passed": true
+    }
+  ],
+  "CTF-SHAP-3c52a5a2": [
+    {
+      "check": "pixel verifier re-derives answer (1 vs 1)",
+      "passed": true
+    }
+  ],
+  "CTF-BAR_-6b22f03b": [
+    {
+      "check": "pixel verifier re-derives answer (25 vs 25)",
+      "passed": true
+    }
+  ],
+  "CTF-SHAP-df77d0fd": [
+    {
+      "check": "pixel verifier re-derives answer (2 vs 2)",
+      "passed": true
+    }
+  ],
+  "CTF-BAR_-4b921ebe": [
+    {
+      "check": "pixel verifier re-derives answer (150 vs 150)",
+      "passed": true
+    }
+  ],
+  "CTF-BAR_-3be3d876": [
+    {
+      "check": "pixel verifier re-derives answer (Mar vs Mar)",
+      "passed": true
+    }
+  ],
+  "CTF-SHAP-5c9a1f07": [
+    {
+      "check": "pixel verifier re-derives answer (2 vs 2)",
+      "passed": true
+    }
+  ],
+  "CTF-SHAP-04968f3b": [
+    {
+      "check": "pixel verifier re-derives answer (3 vs 3)",
+      "passed": true
+    }
+  ],
+  "CTF-BAR_-2bd0794f": [
+    {
+      "check": "pixel verifier re-derives answer (75 vs 75)",
+      "passed": true
+    }
+  ],
+  "CTF-SHAP-5514761c": [
+    {
+      "check": "pixel verifier re-derives answer (1 vs 1)",
+      "passed": true
+    }
+  ],
+  "CTF-BAR_-216dd051": [
+    {
+      "check": "pixel verifier re-derives answer (120 vs 120)",
+      "passed": true
+    }
+  ],
+  "CTF-BAR_-2bd8b483": [
+    {
+      "check": "pixel verifier re-derives answer (Jul vs Jul)",
+      "passed": true
+    }
+  ],
+  "CTF-SHAP-8dc6a56d": [
+    {
+      "check": "pixel verifier re-derives answer (5 vs 5)",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "CTF-ISLA-7f2f1219",
+  "type": "coding",
+  "family": "islands",
+  "difficulty": "hard",
+  "requirement": "Implement `island_sizes(grid: list[str]) -> list[int]`.\n\n`grid` is a list of equal-length strings where `'X'` is land and `'_'` is water. An island is a maximal set of land cells connected in 8 directions (including diagonals). Ignore islands with fewer than **3** cells. Return the sizes of the remaining islands sorted largest first.\n\n**Example:** `island_sizes(['_____X', '___XX_', 'XXXX__'])` returns `[7]`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "island_sizes",
+  "kind": "function",
+  "reference_code": "def island_sizes(grid):\n    h = len(grid)\n    w = len(grid[0]) if h else 0\n    seen, sizes = set(), []\n    nbrs = [(1, 0), (-1, 0), (0, 1), (0, -1)] + [(1, 1), (1, -1), (-1, 1), (-1, -1)]\n    for r in range(h):\n        for c in range(w):\n            if grid[r][c] == 'X' and (r, c) not in seen:\n                stack, n = [(r, c)], 0\n                seen.add((r, c))\n                while stack:\n                    y, x = stack.pop()\n                    n += 1\n                    for dy, dx in nbrs:\n                        ny, nx = y + dy, x + dx\n                        if 0 <= ny < h and 0 <= nx < w and grid[ny][nx] == 'X' and (ny, nx) not in seen:\n                            seen.add((ny, nx))\n                            stack.append((ny, nx))\n                if n >= 3:\n                    sizes.append(n)\n    return sorted(sizes, reverse=True)\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_case_0():\n    assert solution.island_sizes(*copy.deepcopy(([],))) == []\n\ndef test_case_1():\n    assert solution.island_sizes(*copy.deepcopy(([''],))) == []\n\ndef test_case_2():\n    assert solution.island_sizes(*copy.deepcopy((['__', '__', '_X', '__', 'X_', '_X'],))) == []\n\ndef test_case_3():\n    assert solution.island_sizes(*copy.deepcopy((['_XX_XX_', 'X__XX_X', '____XXX', '_XX____', '__X____', '_X__XXX', 'XX_XXX_'],))) == [11, 6, 6]\n\ndef test_case_4():\n    assert solution.island_sizes(*copy.deepcopy((['X_____'],))) == []\n\ndef test_case_5():\n    assert solution.island_sizes(*copy.deepcopy((['X_____', '_X__X_'],))) == []\n\ndef test_case_6():\n    assert solution.island_sizes(*copy.deepcopy((['_', 'X'],))) == []\n\ndef test_case_7():\n    assert solution.island_sizes(*copy.deepcopy((['_____X', '___XX_', 'XXXX__'],))) == [7]\n\ndef test_case_8():\n    assert solution.island_sizes(*copy.deepcopy((['_XXX_X', '_XX__X', '____XX', '___X__', '__X___', '___X__'],))) == [7, 5]\n\ndef test_case_9():\n    assert solution.island_sizes(*copy.deepcopy((['X', 'X', '_', 'X'],))) == []\n",
+  "synthetic_image": null,
+  "reference_answer": "`island_sizes(['_____X', '___XX_', 'XXXX__'])` returns `[7]`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "diag": true,
+    "m": 3,
+    "sizes": true,
+    "land": "X",
+    "water": "_"
+  },
+  "fingerprint": "7f2f1219da7e3b24e5a2f564ef2d60e8f68b9a35e3cc663c1dc92b867e30e46b",
+  "seed": 2026,
+  "n_tests": 10
+}

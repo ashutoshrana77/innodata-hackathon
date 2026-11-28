@@ -1,0 +1,37 @@
+{
+  "task_id": "CTF-BAR_-6b22f03b",
+  "type": "multimodal",
+  "family": "bar_chart",
+  "difficulty": "hard",
+  "requirement": "How many units higher is Apr than Sep? Answer with a number only.",
+  "entrypoint": null,
+  "kind": "vision",
+  "reference_code": null,
+  "tests": "pixel_verifier",
+  "synthetic_image": "image.png",
+  "reference_answer": "25",
+  "validation_status": "VALIDATED",
+  "params": {
+    "labels": [
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "values": [
+      30,
+      55,
+      15,
+      75,
+      20,
+      5
+    ],
+    "qtype": "diff_two",
+    "show_values": false
+  },
+  "fingerprint": "6b22f03bd3a2b17a20fe7e6efdd2159eb062f8d98df8c2690a1dd147d7263c7d",
+  "seed": 2026,
+  "n_tests": 1
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "CTF-BAR_-4b921ebe",
+  "type": "multimodal",
+  "family": "bar_chart",
+  "difficulty": "medium",
+  "requirement": "What is the combined value of Nov and Sep? Answer with a number only.",
+  "entrypoint": null,
+  "kind": "vision",
+  "reference_code": null,
+  "tests": "pixel_verifier",
+  "synthetic_image": "image.png",
+  "reference_answer": "150",
+  "validation_status": "VALIDATED",
+  "params": {
+    "labels": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "values": [
+      95,
+      50,
+      55,
+      65
+    ],
+    "qtype": "sum_two",
+    "show_values": false
+  },
+  "fingerprint": "4b921ebe42be4f7303a2a6fc07d97c09107dd09880bd8e8a3f3d0ca6c88eed7c",
+  "seed": 2026,
+  "n_tests": 1
+}

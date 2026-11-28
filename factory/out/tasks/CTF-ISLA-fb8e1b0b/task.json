@@ -1,0 +1,24 @@
+{
+  "task_id": "CTF-ISLA-fb8e1b0b",
+  "type": "coding",
+  "family": "islands",
+  "difficulty": "medium",
+  "requirement": "Implement `count_islands(grid: list[str]) -> int`.\n\n`grid` is a list of equal-length strings where `'@'` is land and `'-'` is water. An island is a maximal set of land cells connected in 8 directions (including diagonals). Ignore islands with fewer than **3** cells. Return how many islands remain.\n\n**Example:** `count_islands(['@-@--@-', '@@@@-@@'])` returns `2`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "count_islands",
+  "kind": "function",
+  "reference_code": "def count_islands(grid):\n    h = len(grid)\n    w = len(grid[0]) if h else 0\n    seen, sizes = set(), []\n    nbrs = [(1, 0), (-1, 0), (0, 1), (0, -1)] + [(1, 1), (1, -1), (-1, 1), (-1, -1)]\n    for r in range(h):\n        for c in range(w):\n            if grid[r][c] == '@' and (r, c) not in seen:\n                stack, n = [(r, c)], 0\n                seen.add((r, c))\n                while stack:\n                    y, x = stack.pop()\n                    n += 1\n                    for dy, dx in nbrs:\n                        ny, nx = y + dy, x + dx\n                        if 0 <= ny < h and 0 <= nx < w and grid[ny][nx] == '@' and (ny, nx) not in seen:\n                            seen.add((ny, nx))\n                            stack.append((ny, nx))\n                if n >= 3:\n                    sizes.append(n)\n    return len(sizes)\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_case_0():\n    assert solution.count_islands(*copy.deepcopy(([],))) == 0\n\ndef test_case_1():\n    assert solution.count_islands(*copy.deepcopy(([''],))) == 0\n\ndef test_case_2():\n    assert solution.count_islands(*copy.deepcopy((['--@-@--'],))) == 0\n\ndef test_case_3():\n    assert solution.count_islands(*copy.deepcopy((['--@', '---', '---', '@--', '-@@'],))) == 1\n\ndef test_case_4():\n    assert solution.count_islands(*copy.deepcopy((['--@--@', '-@----', '--@-@-', '--@--@', '---@@@'],))) == 1\n\ndef test_case_5():\n    assert solution.count_islands(*copy.deepcopy((['@@-@--@', '@@--@@@', '--@@---'],))) == 1\n\ndef test_case_6():\n    assert solution.count_islands(*copy.deepcopy((['-@-@@@', '@@--@-', '-@--@-', '@-@@-@', '@@-@@-'],))) == 1\n\ndef test_case_7():\n    assert solution.count_islands(*copy.deepcopy((['@-@--@-', '@@@@-@@'],))) == 2\n\ndef test_case_8():\n    assert solution.count_islands(*copy.deepcopy((['-----@', '@-@--@', '------'],))) == 0\n\ndef test_case_9():\n    assert solution.count_islands(*copy.deepcopy((['-@-@', '@@--', '--@@'],))) == 1\n",
+  "synthetic_image": null,
+  "reference_answer": "`count_islands(['@-@--@-', '@@@@-@@'])` returns `2`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "diag": true,
+    "m": 3,
+    "sizes": false,
+    "land": "@",
+    "water": "-"
+  },
+  "fingerprint": "fb8e1b0bc1ce8b639b180ac1c427df8e9ea086699e3a855c79c0cba4786b7f11",
+  "seed": 2026,
+  "n_tests": 10
+}

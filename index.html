@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="INNODATA HACKATHON — Coding Task Factory, a deterministic pipeline for generating and verifying coding and multimodal model evaluations.">
+  <title>INNODATA HACKATHON — Coding Task Factory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#overview" aria-label="Innodata home">
+        <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+        <span>INNO<span class="brand-light">DATA</span><small>HACKATHON / 2026</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◉</span> Overview <span class="nav-dot"></span></a>
+        <a class="nav-link" href="#evaluation"><span class="nav-icon">▤</span> Evaluation</a>
+        <a class="nav-link" href="#pipeline"><span class="nav-icon">⌁</span> Pipeline</a>
+        <a class="nav-link" href="#families"><span class="nav-icon">▦</span> Task families</a>
+        <a class="nav-link" href="#architecture"><span class="nav-icon">⌘</span> Architecture</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="pulse"></span><span><b>RUN COMPLETE</b><small>SEED 2026 · 41.6 SEC</small></span></div>
+        <a href="https://github.com/ashutoshrana77/innodata-hackathon" class="github-link" target="_blank" rel="noreferrer"><span>↗</span> View source on GitHub</a>
+      </div>
+    </aside>
+
+    <main id="overview" class="main-content">
+      <header class="topbar">
+        <div class="crumb">BENCHMARKS <span>/</span> <b>CODING TASK FACTORY</b></div>
+        <div class="top-actions"><span class="run-pill"><span class="tiny-pulse"></span> ALL SYSTEMS NOMINAL</span><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A NEW KIND OF MODEL EVALUATION</div>
+          <h1>A benchmark<br>that <em>builds itself.</em></h1>
+          <p>Procedurally generated tasks. Ground truth by construction. A fresh, reproducible challenge set every release—without relying on subjective model judging.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#evaluation">Explore the results <span>↘</span></a><a class="text-link" href="#pipeline">See how it works <span>→</span></a></div>
+          <div class="hero-footnote"><span class="spark">✳</span> SAME SEED. SAME TASKS. EVERY TIME.</div>
+        </div>
+        <div class="hero-visual" aria-label="Benchmark generation illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="visual-label label-top"><span>SEED</span><b>2026</b></div>
+          <div class="visual-label label-left"><span>RELEASE</span><b>R.01</b></div>
+          <div class="visual-label label-right"><span>VERIFIED</span><b>97.2%</b></div>
+          <div class="core-shape"><div class="core-grid"></div><div class="core-cross">+</div><div class="core-tag">CTF<span>_</span></div></div>
+          <span class="axis axis-h"></span><span class="axis axis-v"></span><span class="orbit-node node-a"></span><span class="orbit-node node-b"></span><span class="orbit-node node-c"></span>
+          <div class="visual-caption">GENERATE <span>→</span> VERIFY <span>→</span> EVALUATE</div>
+        </div>
+      </section>
+
+      <section class="metric-strip" aria-label="Run summary">
+        <article class="metric"><span class="metric-label">TASKS RELEASED <i>↗</i></span><div class="metric-value">35<span class="metric-unit">/36</span></div><div class="metric-note"><span class="green-text">97.2%</span> passed validation</div><div class="metric-bar"><i style="width:97.2%"></i></div></article>
+        <article class="metric"><span class="metric-label">VALIDATION REJECTS <i>!</i></span><div class="metric-value">01</div><div class="metric-note">Reference failed its own tests</div><div class="metric-status"><span class="status-red"></span> CAUGHT BEFORE RELEASE</div></article>
+        <article class="metric"><span class="metric-label">TASK FAMILIES <i>⌘</i></span><div class="metric-value">08</div><div class="metric-note">6 coding · 2 multimodal</div><div class="metric-pips"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div></article>
+        <article class="metric"><span class="metric-label">MODEL LIFT <i>↗</i></span><div class="metric-value">+12<span class="metric-unit"> pts</span></div><div class="metric-note">sim-mid v1 → v2 · 4 fixes</div><div class="metric-status"><span class="status-green"></span> 0 REGRESSIONS</div></article>
+      </section>
+
+      <section class="section-block" id="evaluation">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> RUN 20261128-174533</div><h2>Signal, not guesswork.</h2></div><div class="section-aside"><span class="sim-tag">SIMULATED MODEL RUN</span><p>Offline adapters demonstrate the pipeline. Scores below are not live model measurements.</p></div></div>
+        <div class="filter-bar">
+          <label>SLICE BY <select id="type-filter" aria-label="Filter by task type"><option value="all">All task types</option><option value="coding">Coding</option><option value="multimodal">Multimodal</option></select></label>
+          <label>DIFFICULTY <select id="difficulty-filter" aria-label="Filter by difficulty"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+          <label>FAMILY <select id="family-filter" aria-label="Filter by task family"><option value="all">All families</option></select></label>
+          <div class="scope-count"><span id="task-count">35</span> EVALUATED TASKS</div>
+        </div>
+        <div class="analysis-grid">
+          <article class="panel model-panel"><div class="panel-head"><div><span class="panel-kicker">01 / MODEL ACCURACY</span><h3>Pass rate by model</h3></div><span class="panel-unit">% PASSED</span></div><div id="model-chart" class="model-chart" role="img" aria-label="Horizontal bar chart comparing model accuracy"></div><div class="chart-legend"><span><i class="legend-dot lime"></i>All task types</span><span><i class="legend-dot muted"></i>Simulated</span></div></article>
+          <article class="panel breakdown-panel"><div class="panel-head"><div><span class="panel-kicker">02 / COVERAGE MATRIX</span><h3>Where the signal lives</h3></div><span class="panel-unit">BY DIFFICULTY</span></div><div id="difficulty-chart" class="difficulty-chart"></div><div class="mini-summary"><div><span>CODING</span><b>23 <small>TASKS</small></b></div><div><span>MULTIMODAL</span><b>12 <small>TASKS</small></b></div><div><span>SEED</span><b>2026</b></div></div></article>
+        </div>
+        <div class="analysis-grid second-grid">
+          <article class="panel family-panel"><div class="panel-head"><div><span class="panel-kicker">03 / FAMILY PERFORMANCE</span><h3>Accuracy by task family</h3></div><label class="compact-select"><span>MODEL</span><select id="model-filter" aria-label="Choose model for family performance"></select></label></div><div id="family-chart" class="family-chart"></div></article>
+          <article class="panel failure-panel"><div class="panel-head"><div><span class="panel-kicker">04 / FAILURE TAXONOMY</span><h3>What breaks, and why</h3></div><span class="panel-unit">OBSERVED FAILURES</span></div><div id="failure-list" class="failure-list"></div><div class="failure-note"><span>↳</span> More than a score: every miss is classified for diagnosis.</div></article>
+        </div>
+      </section>
+
+      <section class="section-block" id="pipeline">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> BUILT TO BE BELIEVED</div><h2>Ground truth, at every step.</h2></div><p class="section-intro">A release is earned. Each task clears a verification gate before any model sees it.</p></div>
+        <div class="pipeline-track">
+          <article class="stage"><span class="stage-index">01</span><div class="stage-glyph glyph-spec">{ }</div><h3>Specify</h3><p>Choose task families, difficulty, sample count, and a deterministic seed.</p><span class="stage-output">FAMILY · DIFFICULTY · SEED</span></article>
+          <span class="flow-arrow">→</span>
+          <article class="stage"><span class="stage-index">02</span><div class="stage-glyph glyph-generate">✳</div><h3>Generate</h3><p>Build a task package: requirement, reference solution, tests, and image if needed.</p><span class="stage-output">36 PACKAGED TASKS</span></article>
+          <span class="flow-arrow">→</span>
+          <article class="stage stage-gate"><span class="stage-index">03</span><div class="gate-stamp">QA<br>GATE</div><h3>Verify</h3><p>Reference passes. Stub fails. Canary exists. Pixels agree. Duplicates are rejected.</p><span class="stage-output">35 PASS <b>·</b> 1 REJECT</span></article>
+          <span class="flow-arrow">→</span>
+          <article class="stage"><span class="stage-index">04</span><div class="stage-glyph glyph-evaluate">⌁</div><h3>Evaluate</h3><p>Run model adapters inside a timed subprocess sandbox with objective checks.</p><span class="stage-output">5 MODEL ADAPTERS</span></article>
+          <span class="flow-arrow">→</span>
+          <article class="stage"><span class="stage-index">05</span><div class="stage-glyph glyph-report">▤</div><h3>Compare</h3><p>Slice accuracy, detect version regressions, and classify failure modes.</p><span class="stage-output">REPORT + DASHBOARD</span></article>
+        </div>
+        <div class="determinism-banner"><span class="det-icon">⟳</span><div><b>DETERMINISM CHECK: PASS</b><small>Same seed regenerated byte-identical task hashes. Reproducibility is part of the benchmark, not an afterthought.</small></div><span class="pass-tag">VERIFIED ✓</span></div>
+      </section>
+
+      <section class="section-block regression-section">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REGRESSION WATCH</div><h2>Improvement you can inspect.</h2></div><p class="section-intro">Compare versions on the same tasks. The headline is more than a number—see every transition.</p></div>
+        <div class="regression-card"><div class="regression-model"><span>MODEL PAIR</span><b>sim-mid <small>v1</small> <i>→</i> sim-mid <small>v2</small></b><p>Same release · same tasks · new version</p></div><div class="reg-score"><span>V1 ACCURACY</span><b>57%</b><div class="score-line"><i style="width:57%"></i></div></div><div class="reg-arrow">→</div><div class="reg-score"><span>V2 ACCURACY</span><b class="lime-text">69%</b><div class="score-line"><i class="lime-fill" style="width:69%"></i></div></div><div class="reg-outcomes"><div><b class="lime-text">+4</b><span>IMPROVEMENTS</span></div><div><b>0</b><span>REGRESSIONS</span></div></div></div>
+        <p class="small-honesty"><span>ⓘ</span> These are simulated model adapters used to exercise the offline workflow. For live Claude evaluation, configure an Anthropic API key and run the supplied CLI.</p>
+      </section>
+
+      <section class="section-block" id="families">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE TASK SET</div><h2>Eight ways to test the edge.</h2></div><p class="section-intro">Parameterized task families span three difficulty levels. Change the seed to generate a new release.</p></div>
+        <div class="families-grid">
+          <article class="family-card"><span class="family-n">01</span><span class="family-type">CODING</span><h3>Rolling windows</h3><p>Streaming statistics over moving windows.</p><span class="family-symbol">∿</span></article>
+          <article class="family-card"><span class="family-n">02</span><span class="family-type">CODING</span><h3>Intervals</h3><p>Merge and reason over ranges.</p><span class="family-symbol">⟷</span></article>
+          <article class="family-card"><span class="family-n">03</span><span class="family-type">CODING</span><h3>Tokenization</h3><p>Delimiters, boundaries, and counts.</p><span class="family-symbol">#</span></article>
+          <article class="family-card"><span class="family-n">04</span><span class="family-type">CODING</span><h3>TTL cache</h3><p>Stateful expiry and eviction policy.</p><span class="family-symbol">◫</span></article>
+          <article class="family-card"><span class="family-n">05</span><span class="family-type">CODING</span><h3>Run-length encoding</h3><p>Encode and decode repeated runs.</p><span class="family-symbol">↔</span></article>
+          <article class="family-card"><span class="family-n">06</span><span class="family-type">CODING</span><h3>Island counting</h3><p>Connected components on a grid.</p><span class="family-symbol">▦</span></article>
+          <article class="family-card multimodal-card"><span class="family-n">07</span><span class="family-type">MULTIMODAL</span><h3>Bar-chart reading</h3><p>Read values; compute max, sum, difference.</p><span class="family-symbol">▥</span></article>
+          <article class="family-card multimodal-card"><span class="family-n">08</span><span class="family-type">MULTIMODAL</span><h3>Shape counting</h3><p>Count shapes by colour and type.</p><span class="family-symbol">◈</span></article>
+        </div>
+      </section>
+
+      <section class="section-block architecture-section" id="architecture">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> UNDER THE HOOD</div><h2>Small modules. Clear contracts.</h2></div><p class="section-intro">A local-first Python pipeline. Generation and validation need no model API; evaluation adapters are swappable.</p></div>
+        <div class="architecture-map"><div class="arch-source"><span>INPUT</span><b>families.py<br>vision.py</b><small>Seeded task generators</small></div><div class="arch-line">→</div><div class="arch-package"><span>PACKAGE</span><b>package.py</b><small>Task + reference + tests</small></div><div class="arch-line">→</div><div class="arch-validate"><span>QUALITY GATE</span><b>validate.py<br>sandbox.py</b><small>Tests · canary · pixels</small></div><div class="arch-line">→</div><div class="arch-evaluate"><span>MODEL RUN</span><b>evaluate.py<br>models.py</b><small>Adapters + result diffs</small></div><div class="arch-line">→</div><div class="arch-output"><span>OUTPUT</span><b>report.py</b><small>Markdown + HTML</small></div></div>
+        <div class="tech-chips"><span>PYTHON</span><span>PYTEST</span><span>PILLOW</span><span>SUBPROCESS SANDBOX</span><span>OPTIONAL ANTHROPIC API</span><span>DOCKER / HARBOR READY</span></div>
+        <div class="run-block"><div><span class="panel-kicker">RUN IT LOCALLY</span><h3>From seed to signal.</h3><p>Clone the repository, install dependencies, then run the offline demo. No API key required.</p></div><div class="terminal"><div class="terminal-top"><span></span><span></span><span></span><small>TERMINAL / BASH</small><button id="copy-command" aria-label="Copy run command">COPY</button></div><code><i>$</i> pip install -r factory/requirements.txt<br><i>$</i> cd factory &amp;&amp; python cli.py run<br><span># generates tasks, tests, report &amp; dashboard (~40s)</span></code><div id="copy-feedback" aria-live="polite"></div></div></div>
+        <div class="honesty-panel"><span>READ THE FINE PRINT</span><p><b>Demo integrity:</b> the report’s <code>oracle</code> and <code>sim-*</code> models are deterministic simulated adapters. The Claude adapter exists but was not exercised in this supplied run. Results are for demonstrating the evaluation workflow—not a claim about current commercial model capability. For untrusted model code, use Docker/Harbor rather than the demo subprocess sandbox.</p><a href="factory/README.md">Read the factory README ↗</a></div>
+      </section>
+
+      <footer class="footer"><a class="footer-brand" href="#overview"><span class="brand-mark"><i></i><i></i><i></i><i></i></span> INNODATA / CTF</a><span>BUILT FOR REPRODUCIBLE EVALUATION <b>·</b> INNODATA HACKATHON 2026</span><a href="https://github.com/ashutoshrana77/innodata-hackathon" target="_blank" rel="noreferrer">SOURCE ↗</a></footer>
+    </main>
+  </div>
+</body>
+</html>

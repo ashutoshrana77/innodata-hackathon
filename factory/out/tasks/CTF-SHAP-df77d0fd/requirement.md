@@ -1,0 +1,1 @@
+How many red shapes are in the image? Answer with a number only.

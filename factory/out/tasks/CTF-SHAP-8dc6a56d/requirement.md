@@ -1,0 +1,1 @@
+How many blue shapes are in the image? Answer with a number only.

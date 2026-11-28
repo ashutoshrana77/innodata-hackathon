@@ -1,0 +1,23 @@
+{
+  "task_id": "CTF-ROLL-af6aaaab",
+  "type": "coding",
+  "family": "rolling",
+  "difficulty": "medium",
+  "requirement": "Implement `rolling_max(values: list[int]) -> list[int]`.\n\nSlide a window of exactly **4** elements over `values`, starting at index 0 and advancing by **1** each time. Only full windows count (a window may not run past the end). For each window return the maximum of its elements. Negative numbers must be treated as 0 before aggregating (do not modify the input list). Return the results in order; return `[]` when no full window fits.\n\n**Example:** `rolling_max([4, -7, 6, 12])` returns `[12]`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "rolling_max",
+  "kind": "function",
+  "reference_code": "def rolling_max(values):\n    v = [x if x >= 0 else 0 for x in values]\n    out = []\n    for i in range(0, len(v) - 4 + 1, 1):\n        w = v[i:i + 4]\n        out.append(max(w))\n    return out\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_case_0():\n    assert solution.rolling_max(*copy.deepcopy(([],))) == []\n\ndef test_case_1():\n    assert solution.rolling_max(*copy.deepcopy(([12, 9, -8],))) == []\n\ndef test_case_2():\n    assert solution.rolling_max(*copy.deepcopy(([4, -7, 6, 12],))) == [12]\n\ndef test_case_3():\n    assert solution.rolling_max(*copy.deepcopy(([-9, 1, 14, -8, -5],))) == [14, 14]\n\ndef test_case_4():\n    assert solution.rolling_max(*copy.deepcopy(([15, 16, 1, 5, 18, 4, -8, -6, 19, 8, 2, -9, 8],))) == [16, 18, 18, 18, 18, 19, 19, 19, 19, 8]\n\ndef test_case_5():\n    assert solution.rolling_max(*copy.deepcopy(([-6, 16, 0, 12, 12, 7, -4, -7, 16, 1, 5, 12],))) == [16, 16, 12, 12, 12, 16, 16, 16, 16]\n\ndef test_case_6():\n    assert solution.rolling_max(*copy.deepcopy(([19, -2, 7, 9, 12, -4, -5, 16, 0],))) == [19, 12, 12, 12, 16, 16]\n\ndef test_case_7():\n    assert solution.rolling_max(*copy.deepcopy(([4, -9, 19, 18, 3, 18, -5, -2, 13, -5, 17, 11, 2, 17, 20],))) == [19, 19, 19, 18, 18, 18, 13, 17, 17, 17, 17, 20]\n\ndef test_case_8():\n    assert solution.rolling_max(*copy.deepcopy(([8, 17, 14, 9, 12, 17, -9, 0, 15, 12, 20, 13, 6, -1, 18, 19],))) == [17, 17, 17, 17, 17, 17, 15, 20, 20, 20, 20, 18, 19]\n",
+  "synthetic_image": null,
+  "reference_answer": "`rolling_max([4, -7, 6, 12])` returns `[12]`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "stat": "max",
+    "k": 4,
+    "clamp": true,
+    "step": 1
+  },
+  "fingerprint": "af6aaaabc950bf4f23187b180a6f8cf8f7b9eb16e914e3c4a6f2e97ef9c83874",
+  "seed": 2026,
+  "n_tests": 9
+}

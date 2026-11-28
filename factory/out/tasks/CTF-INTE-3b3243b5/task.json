@@ -1,0 +1,21 @@
+{
+  "task_id": "CTF-INTE-3b3243b5",
+  "type": "coding",
+  "family": "intervals",
+  "difficulty": "medium",
+  "requirement": "Implement `merge_ranges(intervals: list[tuple[int, int]]) -> list[tuple]`.\n\nEach interval is a closed integer range `(start, end)` with `start <= end`. The input is unsorted and may contain duplicates/overlaps. Process intervals in order of start and merge an interval into the current merged range when `start - merged_end <= 1`. The merged end is the maximum end seen. Return a list of `(start, end)` tuples sorted by start.\n\n**Example:** `merge_ranges([(0, 1)])` returns `[(0, 1)]`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "merge_ranges",
+  "kind": "function",
+  "reference_code": "def merge_ranges(intervals):\n    out = []\n    for s, e in sorted(intervals):\n        if out and s - out[-1][1] <= 1:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return [tuple(x) for x in out]\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_case_0():\n    assert solution.merge_ranges(*copy.deepcopy(([],))) == []\n\ndef test_case_1():\n    assert solution.merge_ranges(*copy.deepcopy(([(0, 1)],))) == [(0, 1)]\n\ndef test_case_2():\n    assert solution.merge_ranges(*copy.deepcopy(([(28, 31), (3, 8)],))) == [(3, 8), (28, 31)]\n\ndef test_case_3():\n    assert solution.merge_ranges(*copy.deepcopy(([(2, 2), (8, 12), (9, 13), (8, 10), (2, 6), (13, 17), (11, 16)],))) == [(2, 6), (8, 17)]\n\ndef test_case_4():\n    assert solution.merge_ranges(*copy.deepcopy(([(0, 6), (9, 13), (12, 15), (4, 7)],))) == [(0, 7), (9, 15)]\n\ndef test_case_5():\n    assert solution.merge_ranges(*copy.deepcopy(([(5, 5), (25, 26), (27, 27), (6, 9), (9, 10), (12, 18)],))) == [(5, 10), (12, 18), (25, 27)]\n\ndef test_case_6():\n    assert solution.merge_ranges(*copy.deepcopy(([(22, 25), (7, 10), (27, 30)],))) == [(7, 10), (22, 25), (27, 30)]\n\ndef test_case_7():\n    assert solution.merge_ranges(*copy.deepcopy(([(10, 15), (11, 17), (15, 17), (23, 29), (19, 19), (29, 34), (22, 25), (25, 26), (21, 24)],))) == [(10, 17), (19, 19), (21, 34)]\n\ndef test_case_8():\n    assert solution.merge_ranges(*copy.deepcopy(([(29, 30), (24, 29), (19, 24), (17, 19)],))) == [(17, 30)]\n",
+  "synthetic_image": null,
+  "reference_answer": "`merge_ranges([(0, 1)])` returns `[(0, 1)]`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "gap": 1,
+    "counted": false
+  },
+  "fingerprint": "3b3243b59fa797644e4d60d84e9dfe2799f8b4ffac37d18fdedab365450e222c",
+  "seed": 2026,
+  "n_tests": 9
+}

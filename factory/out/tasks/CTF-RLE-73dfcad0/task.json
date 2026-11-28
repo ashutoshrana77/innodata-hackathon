@@ -1,0 +1,22 @@
+{
+  "task_id": "CTF-RLE-73dfcad0",
+  "type": "coding",
+  "family": "rle",
+  "difficulty": "medium",
+  "requirement": "Implement `rle_encode(s: str) -> str`. Inputs contain only ASCII letters. Replace every maximal run of the same character whose length is **at least 4** with the run length (decimal) before the character (e.g. a run of 4 `x` becomes `4x`). Runs shorter than 4 are copied unchanged.\n\n**Example:** `rle_encode('bcz')` returns `'bcz'`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "rle_encode",
+  "kind": "function",
+  "reference_code": "import re\n\ndef rle_encode(s):\n    out, i = [], 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        n = j - i\n        out.append(str(n) + s[i] if n >= 4 else s[i] * n)\n        i = j\n    return ''.join(out)\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_enc_case_0():\n    assert solution.rle_encode(*copy.deepcopy(('',))) == ''\n\ndef test_enc_case_1():\n    assert solution.rle_encode(*copy.deepcopy(('bbaaaaaa',))) == 'bb6a'\n\ndef test_enc_case_2():\n    assert solution.rle_encode(*copy.deepcopy(('xxxxbxxxxx',))) == '4xb5x'\n\ndef test_enc_case_3():\n    assert solution.rle_encode(*copy.deepcopy(('xaaaaaxxxxccccaaa',))) == 'x5a4x4caaa'\n\ndef test_enc_case_4():\n    assert solution.rle_encode(*copy.deepcopy(('xxxcyyyzzzzzzxxxxxx',))) == 'xxxcyyy6z6x'\n\ndef test_enc_case_5():\n    assert solution.rle_encode(*copy.deepcopy(('bcz',))) == 'bcz'\n\ndef test_enc_case_6():\n    assert solution.rle_encode(*copy.deepcopy(('yyyyyyzzzzyy',))) == '6y4zyy'\n\ndef test_enc_case_7():\n    assert solution.rle_encode(*copy.deepcopy(('yyyyybbbb',))) == '5y4b'\n\ndef test_enc_case_8():\n    assert solution.rle_encode(*copy.deepcopy(('cccccczzzyyyyccccxxxx',))) == '6czzz4y4c4x'\n",
+  "synthetic_image": null,
+  "reference_answer": "`rle_encode('bcz')` returns `'bcz'`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "t": 4,
+    "both": false,
+    "count_first": true
+  },
+  "fingerprint": "73dfcad062c5560ceba8155646e315a9d4ab8a7388ec00300241b91bc681fb96",
+  "seed": 2026,
+  "n_tests": 9
+}

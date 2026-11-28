@@ -1,0 +1,1 @@
+What is the combined value of Nov and Sep? Answer with a number only.

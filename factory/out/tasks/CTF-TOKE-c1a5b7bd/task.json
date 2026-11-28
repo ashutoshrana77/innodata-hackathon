@@ -1,0 +1,22 @@
+{
+  "task_id": "CTF-TOKE-c1a5b7bd",
+  "type": "coding",
+  "family": "tokens",
+  "difficulty": "hard",
+  "requirement": "Implement `token_counts(text: str) -> list[tuple[str, int]]`.\n\nSplit `text` on runs of any of these delimiter characters: ';' ':' '/' ' '. Lower-case each token and discard tokens shorter than **2** characters. Also discard tokens made only of digits. Return `(token, count)` pairs sorted by count descending, then token ascending.\n\n**Example:** `token_counts(' lu daprilu::lu;;priten::lusa:')` returns `[('lu', 2), ('daprilu', 1), ('lusa', 1), ('priten', 1)]`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "token_counts",
+  "kind": "function",
+  "reference_code": "import re\n\n_SPLIT = re.compile('[;:/\\\\ ]+')\n\ndef token_counts(text):\n    counts = {}\n    for p in _SPLIT.split(text):\n        t = p.lower()\n        if len(t) < 2:\n            continue\n        if t.isdigit():\n            continue\n        counts[t] = counts.get(t, 0) + 1\n    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_case_0():\n    assert solution.token_counts(*copy.deepcopy(('',))) == []\n\ndef test_case_1():\n    assert solution.token_counts(*copy.deepcopy((' ',))) == []\n\ndef test_case_2():\n    assert solution.token_counts(*copy.deepcopy(('7//daprilu/DAPRILU::priten:::daprilu;7;;;',))) == [('daprilu', 3), ('priten', 1)]\n\ndef test_case_3():\n    assert solution.token_counts(*copy.deepcopy((';priten///priten;lusa//lusa;;;lu   ',))) == [('lusa', 2), ('priten', 2), ('lu', 1)]\n\ndef test_case_4():\n    assert solution.token_counts(*copy.deepcopy(('priten;;;DAPRILU x///x;;x::PRITEN lusa/daprilu;7;X//',))) == [('daprilu', 2), ('priten', 2), ('lusa', 1)]\n\ndef test_case_5():\n    assert solution.token_counts(*copy.deepcopy(('lusa;;priten/lusa::LU//x   priten::priten;7/',))) == [('priten', 3), ('lusa', 2), ('lu', 1)]\n\ndef test_case_6():\n    assert solution.token_counts(*copy.deepcopy((' lu daprilu::lu;;priten::lusa:',))) == [('lu', 2), ('daprilu', 1), ('lusa', 1), ('priten', 1)]\n\ndef test_case_7():\n    assert solution.token_counts(*copy.deepcopy(('//42   x::',))) == []\n\ndef test_case_8():\n    assert solution.token_counts(*copy.deepcopy((':DAPRILU:DAPRILU:::daprilu:lu X daprilu::',))) == [('daprilu', 4), ('lu', 1)]\n",
+  "synthetic_image": null,
+  "reference_answer": "`token_counts(' lu daprilu::lu;;priten::lusa:')` returns `[('lu', 2), ('daprilu', 1), ('lusa', 1), ('priten', 1)]`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "delims": ";:/ ",
+    "m": 2,
+    "nodigit": true
+  },
+  "fingerprint": "c1a5b7bd5820ac39b9b7f0fa5324b561799cc4a11451592231d4d7fb3689d781",
+  "seed": 2026,
+  "n_tests": 9
+}

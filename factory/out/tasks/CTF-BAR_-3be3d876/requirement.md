@@ -1,0 +1,1 @@
+Which month has the highest value? Answer with the month name only.

@@ -1,0 +1,22 @@
+{
+  "task_id": "CTF-RLE-fe5a6b9c",
+  "type": "coding",
+  "family": "rle",
+  "difficulty": "medium",
+  "requirement": "Implement `rle_encode(s: str) -> str`. Inputs contain only ASCII letters. Replace every maximal run of the same character whose length is **at least 5** with the run length (decimal) after the character (e.g. a run of 5 `x` becomes `x5`). Runs shorter than 5 are copied unchanged.\n\n**Example:** `rle_encode('aa')` returns `'aa'`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "rle_encode",
+  "kind": "function",
+  "reference_code": "import re\n\ndef rle_encode(s):\n    out, i = [], 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        n = j - i\n        out.append(s[i] + str(n) if n >= 5 else s[i] * n)\n        i = j\n    return ''.join(out)\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_enc_case_0():\n    assert solution.rle_encode(*copy.deepcopy(('',))) == ''\n\ndef test_enc_case_1():\n    assert solution.rle_encode(*copy.deepcopy(('aaabbbbbbaaaaacccczz',))) == 'aaab6a5cccczz'\n\ndef test_enc_case_2():\n    assert solution.rle_encode(*copy.deepcopy(('zzzzzaaaaaxxxxxyyyyccc',))) == 'z5a5x5yyyyccc'\n\ndef test_enc_case_3():\n    assert solution.rle_encode(*copy.deepcopy(('xazzcczzzzzbyyyy',))) == 'xazzccz5byyyy'\n\ndef test_enc_case_4():\n    assert solution.rle_encode(*copy.deepcopy(('aa',))) == 'aa'\n\ndef test_enc_case_5():\n    assert solution.rle_encode(*copy.deepcopy(('yyy',))) == 'yyy'\n\ndef test_enc_case_6():\n    assert solution.rle_encode(*copy.deepcopy(('bbxxxbbbaaaaa',))) == 'bbxxxbbba5'\n\ndef test_enc_case_7():\n    assert solution.rle_encode(*copy.deepcopy(('yzzzzzz',))) == 'yz6'\n\ndef test_enc_case_8():\n    assert solution.rle_encode(*copy.deepcopy(('ccccyyyaaaaaabbbbbbyyyyy',))) == 'ccccyyya6b6y5'\n",
+  "synthetic_image": null,
+  "reference_answer": "`rle_encode('aa')` returns `'aa'`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "t": 5,
+    "both": false,
+    "count_first": false
+  },
+  "fingerprint": "fe5a6b9c4d418791394a1d4ceeeb2c62dd592a0535643be3b774e04875d9054b",
+  "seed": 2026,
+  "n_tests": 9
+}

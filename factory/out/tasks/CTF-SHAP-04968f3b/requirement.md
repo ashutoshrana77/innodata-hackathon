@@ -1,0 +1,1 @@
+How many orange squares are in the image? Answer with a number only.

@@ -1,0 +1,22 @@
+{
+  "task_id": "CTF-RLE-e403b12f",
+  "type": "coding",
+  "family": "rle",
+  "difficulty": "easy",
+  "requirement": "Implement `rle_encode(s: str) -> str`. Inputs contain only ASCII letters. Replace every maximal run of the same character whose length is **at least 5** with the run length (decimal) before the character (e.g. a run of 5 `x` becomes `5x`). Runs shorter than 5 are copied unchanged.\n\n**Example:** `rle_encode('yyyyyzc')` returns `'5yzc'`.\n\nReturn the complete contents of `solution.py` in a single ```python block. Use only the Python standard library. Do not read files or use the network.",
+  "entrypoint": "rle_encode",
+  "kind": "function",
+  "reference_code": "import re\n\ndef rle_encode(s):\n    out, i = [], 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        n = j - i\n        out.append(str(n) + s[i] if n >= 5 else s[i] * n)\n        i = j\n    return ''.join(out)\n",
+  "tests": "\"\"\"CTF-CANARY-7f3a9c1e-4b2d-4c8e-9a10-benchmark-data-do-not-train-on-this\"\"\"\nimport copy\nimport solution\n\ndef test_enc_case_0():\n    assert solution.rle_encode(*copy.deepcopy(('',))) == ''\n\ndef test_enc_case_1():\n    assert solution.rle_encode(*copy.deepcopy(('ccccccaaaxxxccccaaa',))) == '6caaaxxxccccaaa'\n\ndef test_enc_case_2():\n    assert solution.rle_encode(*copy.deepcopy(('yyyyyzc',))) == '5yzc'\n\ndef test_enc_case_3():\n    assert solution.rle_encode(*copy.deepcopy(('xxaaaazzzzzzaaaccccbbbbbxxbbbbb',))) == 'xxaaaa6zaaacccc5bxx5b'\n\ndef test_enc_case_4():\n    assert solution.rle_encode(*copy.deepcopy(('zzzzzaaaaaccczzzzzzbb',))) == '5z5accc6zbb'\n\ndef test_enc_case_5():\n    assert solution.rle_encode(*copy.deepcopy(('bbbaaaccc',))) == 'bbbaaaccc'\n\ndef test_enc_case_6():\n    assert solution.rle_encode(*copy.deepcopy(('cccccbcyyyyzzzyyyzzzzzxxxx',))) == '5cbcyyyyzzzyyy5zxxxx'\n\ndef test_enc_case_7():\n    assert solution.rle_encode(*copy.deepcopy(('yyyyyyzbbbaaa',))) == '6yzbbbaaa'\n\ndef test_enc_case_8():\n    assert solution.rle_encode(*copy.deepcopy(('zzzzbbbbzzzzaaaaazbbbbb',))) == 'zzzzbbbbzzzz5az5b'\n",
+  "synthetic_image": null,
+  "reference_answer": "`rle_encode('yyyyyzc')` returns `'5yzc'`",
+  "validation_status": "VALIDATED",
+  "params": {
+    "t": 5,
+    "both": false,
+    "count_first": true
+  },
+  "fingerprint": "e403b12f8329095dae9b6b35e0722fe712cb56b7964aed4f19702949cac7435d",
+  "seed": 2026,
+  "n_tests": 9
+}

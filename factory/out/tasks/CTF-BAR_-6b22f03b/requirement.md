@@ -1,0 +1,1 @@
+How many units higher is Apr than Sep? Answer with a number only.
